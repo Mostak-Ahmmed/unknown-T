@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Profile Page</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:linear-gradient(to right, #dff6ff, #f4f4f4);
+        }
+
+        /* HEADER */
+
+        nav{
+            background:linear-gradient(to right, #00b894, #0984e3);
+            padding:20px;
+            text-align:center;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:20px;
+            font-size:20px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:yellow;
+            letter-spacing:1px;
+        }
+
+        /* PROFILE CARD */
+
+        .profile{
+            width:75%;
+            margin:50px auto;
+            background:white;
+            padding:40px;
+            text-align:center;
+            border-radius:20px;
+            box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+            transition:0.4s;
+        }
+
+        .profile:hover{
+            transform:scale(1.02);
+        }
+
+        /* PROFILE IMAGE */
+
+        .photo img{
+            width:180px;
+            height:180px;
+            border-radius:50%;
+            object-fit:cover;
+            border:6px solid #00b894;
+            transition:0.4s;
+        }
+
+        .photo img:hover{
+            transform:rotate(5deg) scale(1.05);
+            border-color:#0984e3;
+        }
+
+        /* TEXT */
+
+        h1{
+            margin-top:20px;
+            color:#0984e3;
+            font-size:40px;
+        }
+
+        p{
+            margin-top:15px;
+            font-size:20px;
+            color:#444;
+            line-height:1.6;
+        }
+
+        /* BUTTON */
+
+        button{
+            margin-top:25px;
+            padding:14px 30px;
+            background:linear-gradient(to right, #00b894, #0984e3);
+            color:white;
+            border:none;
+            border-radius:30px;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.4s;
+        }
+
+        button:hover{
+            background:linear-gradient(to right, #0984e3, #00b894);
+            transform:scale(1.08);
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:linear-gradient(to right, #0984e3, #00b894);
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:18px;
+            margin-top:40px;
+            box-shadow:0px -3px 10px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<nav>
+
+    <a href="#">Home</a>
+
+    <a href="#">About</a>
+
+    <a href="#">Skills</a>
+
+    <a href="#">Contact</a>
+
+</nav>
+
+<!-- PROFILE SECTION -->
+
+<div class="profile">
+
+    <div class="photo">
+
+        <!-- Put your image in same folder -->
+        <img src="Tarin.jpeg" alt="Profile Picture">
+
+    </div>
+
+    <h1>Samia Afrin Tarin</h1>
+
+    <p>
+        Hello! I am Samia Afrin Tarin.
+        I am passionate about  web development, networking,
+        programming, and creative technology projects.
+    </p>
+
+    <button onclick="sayHello()">
+
+        Say Hello
+
+    </button>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 | Designed by Samia Afrin Tarin
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function sayHello(){
+
+    alert("Welcome to Samia Afrin Tarin's  Profile Page!");
+
+}
+
+</script>
+
+</body>
+</html>

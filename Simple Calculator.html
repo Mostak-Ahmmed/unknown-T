@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Interactive Calculator</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:linear-gradient(to right, #74ebd5, #ACB6E5);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .calculator{
+
+            width:420px;
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+
+        }
+
+        .calculator:hover{
+            transform:scale(1.02);
+            transition:0.4s;
+        }
+
+        h1{
+            color:#0984e3;
+            margin-bottom:15px;
+        }
+
+        p{
+            color:#555;
+            margin-bottom:25px;
+            line-height:1.5;
+        }
+
+        input{
+
+            width:90%;
+            padding:14px;
+            margin:12px;
+            border:2px solid #74b9ff;
+            border-radius:10px;
+            font-size:16px;
+            outline:none;
+            transition:0.3s;
+
+        }
+
+        input:focus{
+
+            border-color:#0984e3;
+            box-shadow:0px 0px 8px #74b9ff;
+
+        }
+
+        .buttons{
+
+            margin-top:15px;
+
+        }
+
+        button{
+
+            padding:12px 18px;
+            margin:8px;
+            border:none;
+            border-radius:12px;
+            font-size:18px;
+            cursor:pointer;
+            color:white;
+            transition:0.3s;
+
+        }
+
+        .add{
+            background:#00b894;
+        }
+
+        .sub{
+            background:#e17055;
+        }
+
+        .mul{
+            background:#6c5ce7;
+        }
+
+        .div{
+            background:#0984e3;
+        }
+
+        .clear{
+            background:#d63031;
+        }
+
+        button:hover{
+
+            transform:scale(1.1);
+            opacity:0.9;
+
+        }
+
+        #result{
+
+            margin-top:25px;
+            font-size:28px;
+            color:#2d3436;
+            font-weight:bold;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h1>Simple Calculator</h1>
+
+   
+
+    <input
+        type="number"
+        id="num1"
+        placeholder="Enter First Number"
+    >
+
+    <input
+        type="number"
+        id="num2"
+        placeholder="Enter Second Number"
+    >
+
+    <div class="buttons">
+
+        <button class="add"
+        onclick="calculate('+')">
+            +
+        </button>
+
+        <button class="sub"
+        onclick="calculate('-')">
+            -
+        </button>
+
+        <button class="mul"
+        onclick="calculate('*')">
+            ×
+        </button>
+
+        <button class="div"
+        onclick="calculate('/')">
+            ÷
+        </button>
+
+        <button class="clear"
+        onclick="clearFields()">
+            Clear
+        </button>
+
+    </div>
+
+    <h2 id="result"></h2>
+
+</div>
+
+<script>
+
+function calculate(operator){
+
+    let n1 =
+    parseFloat(document.getElementById("num1").value);
+
+    let n2 =
+    parseFloat(document.getElementById("num2").value);
+
+    if(isNaN(n1) || isNaN(n2)){
+
+        document.getElementById("result").innerHTML =
+        "Please enter valid numbers!";
+
+        return;
+
+    }
+
+    let result;
+
+    if(operator=="+"){
+
+        result = n1 + n2;
+
+    }
+
+    else if(operator=="-"){
+
+        result = n1 - n2;
+
+    }
+
+    else if(operator=="*"){
+
+        result = n1 * n2;
+
+    }
+
+    else if(operator=="/"){
+
+        if(n2==0){
+
+            document.getElementById("result").innerHTML =
+            "Cannot divide by zero!";
+
+            return;
+
+        }
+
+        result = n1 / n2;
+
+    }
+
+    document.getElementById("result").innerHTML =
+    "Result: " + result;
+
+}
+
+function clearFields(){
+
+    let confirmClear =
+    confirm("Are you sure you want to clear all fields?");
+
+    if(confirmClear){
+
+        document.getElementById("num1").value = "";
+
+        document.getElementById("num2").value = "";
+
+        document.getElementById("result").innerHTML = "";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

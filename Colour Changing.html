@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Colour Changing Button Panel</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial, sans-serif;
+            background:linear-gradient(to right, #74ebd5, #ACB6E5);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+        }
+
+        .container{
+
+            width:600px;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+
+        }
+
+        h1{
+
+            color:#0984e3;
+            margin-bottom:15px;
+
+        }
+
+        p{
+
+            color:#555;
+            margin-bottom:25px;
+            font-size:18px;
+            line-height:1.6;
+
+        }
+
+        /* COLOUR BOX */
+
+        #box{
+
+            width:300px;
+            height:300px;
+            background:gray;
+            margin:20px auto;
+            border-radius:20px;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.3);
+            transition:0.5s;
+
+        }
+
+        /* CURRENT COLOUR TEXT */
+
+        #text{
+
+            margin-top:20px;
+            font-size:28px;
+            font-weight:bold;
+            color:#2d3436;
+
+        }
+
+        /* BUTTON SECTION */
+
+        .buttons{
+
+            margin-top:30px;
+
+        }
+
+        button{
+
+            padding:14px 22px;
+            margin:10px;
+            border:none;
+            border-radius:30px;
+            font-size:18px;
+            cursor:pointer;
+            color:white;
+            transition:0.3s;
+
+        }
+
+        button:hover{
+
+            transform:scale(1.1);
+
+        }
+
+        .red{
+            background:red;
+        }
+
+        .blue{
+            background:blue;
+        }
+
+        .green{
+            background:green;
+        }
+
+        .yellow{
+            background:gold;
+            color:black;
+        }
+
+        .purple{
+            background:purple;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Colour Changing Button Panel</h1>
+
+    <p>
+
+        Click any colour button below to
+        dynamically change the colour of
+        the large box using JavaScript.
+
+    </p>
+
+    <!-- COLOUR BOX -->
+
+    <div id="box"></div>
+
+    <!-- CURRENT COLOUR MESSAGE -->
+
+    <h2 id="text">
+
+        Current Colour: Gray
+
+    </h2>
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <button
+        class="red"
+        onclick="changeColor('Red')">
+
+            Red
+
+        </button>
+
+        <button
+        class="blue"
+        onclick="changeColor('Blue')">
+
+            Blue
+
+        </button>
+
+        <button
+        class="green"
+        onclick="changeColor('Green')">
+
+            Green
+
+        </button>
+
+        <button
+        class="yellow"
+        onclick="changeColor('Yellow')">
+
+            Yellow
+
+        </button>
+
+        <button
+        class="purple"
+        onclick="changeColor('Purple')">
+
+            Purple
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function changeColor(color){
+
+    /* CHANGE BOX COLOUR */
+
+    document.getElementById("box").style.background =
+    color;
+
+    /* UPDATE TEXT */
+
+    document.getElementById("text").innerHTML =
+
+    "Current Colour: " + color;
+
+}
+
+</script>
+
+</body>
+</html>
